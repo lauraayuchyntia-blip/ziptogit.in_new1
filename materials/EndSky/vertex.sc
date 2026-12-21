@@ -1,0 +1,10 @@
+$input a_color0, a_position, a_texcoord0
+$output v_texcoord0, v_worldDir
+
+#include <bgfx_shader.sh>
+
+void main() {
+    v_texcoord0 = a_texcoord0;
+    v_worldDir  = a_position;
+    gl_Position = mul(u_modelViewProj, vec4(a_position, 1.0));
+}

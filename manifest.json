@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Aetheris RD v4.0 (Non-RTX)",
+    "description": "13-material Non-RTX RenderDragon shader + Banner, Chest, Sign harmonization. GLES 3.0 mobile-ready.",
+    "uuid": "be42c27b-228a-461c-9492-25134079a812",
+    "version": [
+      4,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "Aetheris RD v4.0 RenderDragon MaterialBin Resources",
+      "type": "resources",
+      "uuid": "71016618-2b96-4147-a139-e1de80ba548e",
+      "version": [
+        4,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Aetheris Graphics Pipeline"
+    ],
+    "product_type": "addon"
+  }
+}
