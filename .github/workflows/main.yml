@@ -1,0 +1,58 @@
+name: Build Aetheris RD v2.0 Shader
+
+on:
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: "Shader Preset (1=LOW, 2=BALANCED, 3=HIGH)"
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Lazurite
+        run: |
+          python -m pip install --upgrade pip
+          pip install lazurite
+
+      - name: Apply selected preset
+        run: |
+          PRESET="${{ github.event.inputs.preset || '1' }}"
+          sed -i "s/#define AETHERIS_PRESET .*/#define AETHERIS_PRESET ${PRESET}/" materials/RenderChunk/config.h
+          echo "Preset applied: ${PRESET}"
+
+      - name: Check vanilla materials folder
+        run: |
+          if [ ! -d "vanilla_materials" ]; then
+            echo "::warning::Folder vanilla_materials/ belum ada."
+            echo "Salin RenderChunk, Sky, EndSky, Clouds, SunMoon, Stars, Weather, Particles, dan Actor .material.bin"
+            echo "dari APK Minecraft Bedrock 26.70 ke vanilla_materials/."
+          fi
+
+      - name: Pack source package
+        run: |
+          mkdir -p dist
+          zip -r dist/Aetheris_RD_v2_Source.zip manifest.json materials README.md
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aetheris-RD-v2-Shader
+          path: dist/
